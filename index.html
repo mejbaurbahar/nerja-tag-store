@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraStore — Premium Tech & Lifestyle Gear</title>
+  <meta name="description" content="Discover premium audio, wearables, and minimalist daily essentials with instant checkout. Powered by Nerja AI behavioral intelligence.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- NerjaTag Official Script -->
+  <script async src="https://f5976ye542.execute-api.ap-south-1.amazonaws.com/t.js?key=nak_pk_live_OOrD&api=https://9pl1zg5yte.execute-api.ap-south-1.amazonaws.com"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-indigo-900 via-indigo-700 to-purple-800 text-xs py-2 px-4 text-center font-medium flex items-center justify-center gap-2 border-b border-indigo-500/20">
+    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">LIVE DEMO</span>
+    <span>AuraStore E-Commerce Showcase &bull; NerjaTag Neural Analytics Active</span>
+    <span class="text-indigo-300 hidden sm:inline">&bull; Free Global Shipping on orders over $150</span>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">AuraStore</span>
+          <span class="text-[10px] block text-indigo-400 font-mono tracking-wider -mt-1">NERJATAG ENABLED</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#products" class="hover:text-indigo-400 transition-colors">Catalog</a>
+        <a href="#about" class="hover:text-indigo-400 transition-colors">About</a>
+        <a href="#nerja-features" class="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Telemetry
+        </a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <!-- Live Tag Status Badge -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 text-xs">
+          <span id="trackerStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="trackerStatusText" class="text-slate-300 font-mono">NerjaTag: Active</span>
+        </div>
+
+        <!-- Telemetry Toggle Button -->
+        <button onclick="toggleTelemetryDrawer()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition-all relative" title="Toggle Live Nerja Events">
+          <i data-lucide="activity" class="w-5 h-5 text-indigo-400"></i>
+          <span id="eventsCountBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center border-2 border-slate-900">1</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button onclick="openCartDrawer()" class="relative p-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium flex items-center gap-2 transition-all shadow-lg shadow-indigo-600/30">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span class="hidden sm:inline text-sm">Cart</span>
+          <span id="cartCountBadge" class="w-5 h-5 rounded-full bg-white text-indigo-700 text-xs font-black flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-12 pb-16 lg:py-20 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-b border-slate-800/80">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.15),transparent_50%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(168,85,247,0.1),transparent_50%)]"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
+            <i data-lucide="sparkles" class="w-4 h-4 text-indigo-400"></i>
+            <span>Next-Gen Autonomous Commerce Sandbox</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] text-white">
+            Engineered for <span class="bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent">Peak Performance</span> &amp; Precision.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            Experience our curated lineup of high-fidelity audio, tactical wearables, and ergonomic studio equipment. Real-time buyer journey events are tracked live via <span class="text-indigo-400 font-semibold underline decoration-indigo-400/50">Nerja AI</span>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#products" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold flex items-center gap-2 shadow-xl shadow-indigo-600/25 transition-all">
+              <span>Explore Products</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+            <button onclick="toggleTelemetryDrawer()" class="px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-slate-200 font-semibold flex items-center gap-2 transition-all">
+              <i data-lucide="terminal" class="w-4 h-4 text-indigo-400"></i>
+              <span>View Nerja Telemetry</span>
+            </button>
+          </div>
+
+          <!-- Feature badges -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800">
+            <div>
+              <div class="text-2xl font-black text-white">100%</div>
+              <div class="text-xs text-slate-400">Telemetry Delivery</div>
+            </div>
+            <div>
+              <div class="text-2xl font-black text-indigo-400">&lt; 30ms</div>
+              <div class="text-xs text-slate-400">Nerja Ingestion Latency</div>
+            </div>
+            <div>
+              <div class="text-2xl font-black text-emerald-400">HTTP 202</div>
+              <div class="text-xs text-slate-400">Real-Time Ingestion</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Card Showcase -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl bg-gradient-to-b from-slate-800/80 to-slate-900/90 border border-slate-700/80 p-6 shadow-2xl backdrop-blur-xl">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-800 mb-6 group">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Aura Pro Headphones" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold tracking-wide">BESTSELLER</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-indigo-400 uppercase tracking-wider">Flagship Audio</span>
+                <div class="flex text-amber-400 text-xs">
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <span class="text-slate-400 ml-1">(4.9/5)</span>
+                </div>
+              </div>
+              <h3 class="text-xl font-bold text-white">Aura Pro Wireless ANC Headphones</h3>
+              <p class="text-xs text-slate-400">Hybrid active noise cancellation with 45mm custom beryllium drivers.</p>
+              <div class="flex items-center justify-between pt-3">
+                <span class="text-2xl font-extrabold text-white">$249.00</span>
+                <button onclick="addToCart(1)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold flex items-center gap-2 transition-all shadow-md shadow-indigo-600/30">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  <span>Quick Add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Catalog Section -->
+  <section id="products" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-xs font-mono text-indigo-400 font-bold uppercase tracking-wider">Curated Collection</span>
+        <h2 class="text-3xl font-black text-white tracking-tight mt-1">Featured Equipment</h2>
+        <p class="text-sm text-slate-400 mt-1">Select any item to trigger interactive <span class="font-mono text-slate-300">view_item</span> and <span class="font-mono text-slate-300">add_to_cart</span> Nerja events.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center gap-2 p-1 bg-slate-800/80 rounded-xl border border-slate-700/80 text-xs font-medium overflow-x-auto">
+        <button onclick="filterCategory('all')" id="filter-all" class="category-btn active px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white transition-all">All Items</button>
+        <button onclick="filterCategory('audio')" id="filter-audio" class="category-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">Audio</button>
+        <button onclick="filterCategory('wearables')" id="filter-wearables" class="category-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">Wearables</button>
+        <button onclick="filterCategory('workspace')" id="filter-workspace" class="category-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">Workspace</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Products injected dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- NerjaTag Telemetry Architecture Section -->
+  <section id="nerja-features" class="py-16 bg-slate-950/80 border-t border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-mono text-indigo-400 font-bold uppercase tracking-wider">Intelligent Architecture</span>
+        <h2 class="text-3xl font-black text-white tracking-tight mt-2">NerjaTag Neural Telemetry Engine</h2>
+        <p class="text-sm text-slate-400 mt-2">Every visitor interaction is ingested through high-speed edge API gateways, categorized into behavioral intent signals, and correlated with customer profiles.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+            <i data-lucide="eye" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">Full Behavioral Funnel</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Tracks <span class="font-mono text-indigo-300">page_view</span>, <span class="font-mono text-indigo-300">view_item</span>, <span class="font-mono text-indigo-300">add_to_cart</span>, <span class="font-mono text-indigo-300">begin_checkout</span>, and <span class="font-mono text-indigo-300">purchase</span> with rich metadata.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">Identity &amp; Intent Signals</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Captures anonymous session identifiers, customer email, order details, and currency conversions for automated AI agent recovery campaigns.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">High-Throughput Batching</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Events are transmitted asynchronously to Nerja's AWS edge ingestion endpoint (<span class="font-mono text-emerald-300">/v1/events/batch</span>) with sub-second processing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-slate-950 border-t border-slate-800/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+        </div>
+        <span class="text-base font-bold text-white">AuraStore &bull; NerjaTag Testing Store</span>
+      </div>
+      <p class="text-xs text-slate-500 text-center">
+        Built for automated E2E behavioral verification. Hosted on GitHub Pages &bull; Maintained by <span class="text-slate-400">mejbaurbahar</span>.
+      </p>
+      <div class="flex items-center gap-4 text-xs text-slate-400">
+        <a href="https://nerja.ai" target="_blank" class="hover:text-indigo-400 transition-colors">Nerja AI</a>
+        <span>&bull;</span>
+        <a href="https://github.com/mejbaurbahar" target="_blank" class="hover:text-indigo-400 transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS & DRAWERS ================= -->
+
+  <!-- Product Quick View Modal -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <button onclick="closeQuickView()" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-all">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      
+      <div id="quickViewContent" class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <!-- Backdrop -->
+    <div onclick="closeCartDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity"></div>
+    
+    <!-- Drawer Panel -->
+    <div class="absolute inset-y-0 right-0 max-w-md w-full bg-slate-900 border-l border-slate-800 shadow-2xl flex flex-col transform transition-transform duration-300">
+      <!-- Drawer Header -->
+      <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-indigo-400"></i>
+          <h3 class="text-lg font-bold text-white">Your Shopping Cart</h3>
+          <span id="cartDrawerCount" class="px-2 py-0.5 rounded-full bg-indigo-600/30 text-indigo-300 text-xs font-bold font-mono">0 items</span>
+        </div>
+        <button onclick="closeCartDrawer()" class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-all">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Cart Item List -->
+      <div id="cartItemList" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Injected by JS or empty message -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-6 border-t border-slate-800 bg-slate-950/60 space-y-4">
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between text-slate-400">
+            <span>Subtotal</span>
+            <span id="cartSubtotal" class="font-mono text-white">$0.00</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Shipping</span>
+            <span id="cartShipping" class="font-mono text-emerald-400">FREE</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-slate-800">
+            <span>Total</span>
+            <span id="cartTotal" class="font-mono text-indigo-400">$0.00</span>
+          </div>
+        </div>
+
+        <button id="checkoutBtn" onclick="openCheckoutModal()" disabled class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition-all">
+          <span>Proceed to Checkout</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+
+        <p class="text-[11px] text-center text-slate-500">
+          Clicking checkout triggers <span class="font-mono text-indigo-300">begin_checkout</span> event to Nerja AI.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl my-8">
+      <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-all">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-6">
+        <span class="text-xs font-mono text-indigo-400 font-bold uppercase tracking-wider">Step 2 of 2</span>
+        <h3 class="text-2xl font-black text-white mt-1">Complete Your Order</h3>
+        <p class="text-xs text-slate-400 mt-1">Enter your details to finalize your test purchase.</p>
+      </div>
+
+      <form id="checkoutForm" onsubmit="handlePlaceOrder(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+          <input type="text" id="custName" required value="Fagun Ahmed" placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-indigo-500">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+            <input type="email" id="custEmail" required value="fagun115946@gmail.com" placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-indigo-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Phone Number</label>
+            <input type="tel" id="custPhone" required value="+8801819123456" placeholder="+1 (555) 000-0000" class="w-full px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-indigo-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Shipping Address</label>
+          <input type="text" id="custAddress" required value="House 42, Road 11, Banani" placeholder="123 Market St, Suite 400" class="w-full px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-indigo-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">City</label>
+            <input type="text" id="custCity" required value="Dhaka" placeholder="San Francisco" class="w-full px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-indigo-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Country</label>
+            <input type="text" id="custCountry" required value="Bangladesh" placeholder="United States" class="w-full px-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-indigo-500">
+          </div>
+        </div>
+
+        <!-- Payment Simulation -->
+        <div class="pt-2">
+          <label class="block text-xs font-medium text-slate-300 mb-2">Simulated Payment Method</label>
+          <div class="p-3 rounded-xl bg-slate-800/50 border border-indigo-500/30 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <i data-lucide="credit-card" class="w-4 h-4 text-indigo-400"></i>
+              <span class="text-white font-medium">Instant Test Sandbox Payment</span>
+            </div>
+            <span class="text-emerald-400 font-mono text-[11px] font-bold">READY</span>
+          </div>
+        </div>
+
+        <!-- Order Summary Box -->
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5 text-xs">
+          <div class="flex justify-between text-slate-400">
+            <span>Items (<span id="modalItemsCount">0</span>)</span>
+            <span id="modalSubtotal" class="font-mono text-white">$0.00</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Shipping &amp; Taxes</span>
+            <span class="font-mono text-emerald-400">$0.00</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-white pt-1.5 border-t border-slate-800">
+            <span>Order Total</span>
+            <span id="modalTotal" class="font-mono text-indigo-400 text-base">$0.00</span>
+          </div>
+        </div>
+
+        <button type="submit" id="placeOrderBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold flex items-center justify-center gap-2 shadow-xl shadow-emerald-600/20 transition-all text-base">
+          <i data-lucide="check-circle" class="w-5 h-5"></i>
+          <span>Confirm &amp; Place Order</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="bg-slate-900 border border-emerald-500/40 rounded-3xl max-w-lg w-full p-8 text-center relative shadow-2xl animate-in zoom-in-95 duration-200">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="check" class="w-8 h-8"></i>
+      </div>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 text-xs font-mono font-semibold mb-2">PURCHASE CONFIRMED</span>
+      <h3 class="text-2xl font-black text-white">Thank you for your order!</h3>
+      <p class="text-xs text-slate-400 mt-2">Your test order has been successfully processed and telemetry dispatched to Nerja AI Neural Data Brain.</p>
+
+      <div class="mt-6 p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-left text-xs space-y-2">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Order ID:</span>
+          <span id="successOrderId" class="font-mono text-indigo-400 font-bold">ORD-0000</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Customer:</span>
+          <span id="successCustomer" class="text-white font-medium">Fagun Ahmed</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Amount Paid:</span>
+          <span id="successAmount" class="font-mono text-emerald-400 font-bold">$0.00</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Nerja Ingestion Status:</span>
+          <span class="font-mono text-emerald-400 font-bold flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            HTTP 202 ACCEPTED
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <button onclick="closeSuccessModal()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition-all text-sm">
+          Continue Shopping
+        </button>
+        <button onclick="toggleTelemetryDrawer(); closeSuccessModal();" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all text-sm flex items-center justify-center gap-1.5">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span>View Telemetry</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Telemetry Live Event Drawer -->
+  <div id="telemetryDrawer" class="fixed inset-y-0 right-0 z-50 max-w-lg w-full bg-slate-950 border-l border-slate-800 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
+    <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+      <div class="flex items-center gap-2">
+        <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></div>
+        <h3 class="text-base font-bold text-white">Nerja Live Telemetry Monitor</h3>
+      </div>
+      <button onclick="toggleTelemetryDrawer()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-all">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Telemetry Info Bar -->
+    <div class="p-4 bg-slate-900/40 border-b border-slate-800 text-[11px] font-mono text-slate-400 space-y-1">
+      <div class="flex justify-between">
+        <span>Endpoint:</span>
+        <span class="text-indigo-400 truncate max-w-[280px]">POST .../v1/events/batch</span>
+      </div>
+      <div class="flex justify-between">
+        <span>Key:</span>
+        <span class="text-slate-300">nak_sk_live_YERS...</span>
+      </div>
+      <div class="flex justify-between">
+        <span>Total Events Dispatched:</span>
+        <span id="telemetryEventCount" class="text-emerald-400 font-bold">1</span>
+      </div>
+    </div>
+
+    <!-- Event Logs -->
+    <div id="telemetryLogs" class="flex-1 overflow-y-auto p-4 space-y-3 font-mono text-xs">
+      <!-- Dynamic log entries -->
+    </div>
+
+    <div class="p-4 border-t border-slate-800 bg-slate-900/60 flex justify-between items-center text-xs">
+      <button onclick="clearTelemetryLogs()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-all">
+        Clear Logs
+      </button>
+      <span class="text-slate-500 text-[10px]">Auto-refreshes on every action</span>
+    </div>
+  </div>
+
+  <!-- Embedded JavaScript Application Logic -->
+  <script>
+    // ==========================================
+    // NERJATAG CONSTANTS & INGESTION CONFIG
+    // ==========================================
+    const NERJA_CONFIG = {
+      apiEndpoint: 'https://9pl1zg5yte.execute-api.ap-south-1.amazonaws.com/v1/events/batch',
+      authBearer: 'nak_sk_live_YERSxxOE2oHf7hsD1qyhDvvbngv7Or2W',
+      publicKey: 'nak_pk_live_OOrDtJhpGrAr85y1CiGCtgPL7hyoTm08',
+      anonymousId: 'anon_' + (localStorage.getItem('nerja_anon_id') || (() => {
+        const id = 'usr_' + Math.random().toString(36).substring(2, 10);
+        localStorage.setItem('nerja_anon_id', id);
+        return id;
+      })())
+    };
+
+    // Store Telemetry Log History
+    const telemetryEvents = [];
+
+    // Helper: Generate UUID v4
+    function generateUUID() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    // High-Level Nerja Event Dispatcher
+    async function trackNerjaEvent(eventName, properties = {}) {
+      const eventId = generateUUID();
+      const timestamp = Date.now();
+
+      const eventPayload = {
+        id: eventId,
+        event: eventName,
+        anonymous_id: NERJA_CONFIG.anonymousId,
+        timestamp: timestamp,
+        properties: {
+          ...properties,
+          url: window.location.href,
+          path: window.location.pathname,
+          referrer: document.referrer || '',
+          user_agent: navigator.userAgent
+        },
+        context: {
+          sdk_version: '0.5.2',
+          locale: navigator.language || 'en-US',
+          screen_resolution: `${window.innerWidth}x${window.innerHeight}`
+        }
+      };
+
+      const requestBody = {
+        batch: [eventPayload],
+        sent_at: timestamp
+      };
+
+      // Add to internal telemetry log
+      const logEntry = {
+        id: eventId,
+        event: eventName,
+        time: new Date(timestamp).toLocaleTimeString(),
+        status: 'sending',
+        payload: eventPayload
+      };
+      telemetryEvents.unshift(logEntry);
+      updateTelemetryUI();
+
+      try {
+        const startTime = performance.now();
+        const response = await fetch(NERJA_CONFIG.apiEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${NERJA_CONFIG.authBearer}`
+          },
+          body: JSON.stringify(requestBody)
+        });
+
+        const duration = Math.round(performance.now() - startTime);
+        const data = await response.json();
+
+        logEntry.status = response.ok ? 'success' : 'error';
+        logEntry.httpStatus = response.status;
+        logEntry.duration = duration;
+        logEntry.response = data;
+
+        console.log(`[NerjaTag] Tracked ${eventName} -> HTTP ${response.status} (${duration}ms)`, data);
+      } catch (err) {
+        logEntry.status = 'failed';
+        logEntry.error = err.message;
+        console.error(`[NerjaTag] Error tracking ${eventName}:`, err);
+      }
+
+      updateTelemetryUI();
+    }
+
+    // ==========================================
+    // PRODUCT CATALOG DATA
+    // ==========================================
+    const products = [
+      {
+        id: 1,
+        title: "Aura Pro Wireless ANC Headphones",
+        category: "audio",
+        price: 249.00,
+        originalPrice: 299.00,
+        rating: 4.9,
+        reviewsCount: 142,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        description: "Studio-grade wireless headphones featuring 45mm custom beryllium dynamic drivers, ultra-low latency wireless, and 40-hour battery life with rapid USB-C charging."
+      },
+      {
+        id: 2,
+        title: "Hyperion Smart Titanium Watch",
+        category: "wearables",
+        price: 199.00,
+        originalPrice: 249.00,
+        rating: 4.8,
+        reviewsCount: 89,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+        description: "Aerospace-grade titanium chassis with sapphire glass, dual-frequency GPS, heart-rate variability sensor, and 14-day continuous battery."
+      },
+      {
+        id: 3,
+        title: "UltraPulse Mechanical Keyboard",
+        category: "workspace",
+        price: 149.00,
+        originalPrice: 179.00,
+        rating: 5.0,
+        reviewsCount: 210,
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
+        description: "Hot-swappable tactile switches with gasket-mount acoustic dampening, custom CNC aluminum frame, and RGB per-key backlighting."
+      },
+      {
+        id: 4,
+        title: "Lumix Pro 4K Action Camera",
+        category: "workspace",
+        price: 329.00,
+        originalPrice: 389.00,
+        rating: 4.7,
+        reviewsCount: 76,
+        image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80",
+        description: "4K 120fps video recording with 6-axis gyro stabilization, dual touchscreens, and waterproof unibody construction up to 15 meters."
+      },
+      {
+        id: 5,
+        title: "Zenith Minimalist Everyday Pack",
+        category: "workspace",
+        price: 89.00,
+        originalPrice: 119.00,
+        rating: 4.9,
+        reviewsCount: 165,
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+        description: "Weatherproof recycled Cordura fabric, dedicated padded 16-inch laptop compartment, magnetic quick-access fidlock buckles."
+      },
+      {
+        id: 6,
+        title: "EchoPod Waterproof Hi-Fi Speaker",
+        category: "audio",
+        price: 79.00,
+        originalPrice: 99.00,
+        rating: 4.6,
+        reviewsCount: 94,
+        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",
+        description: "360-degree immersive acoustic architecture, IPX7 submersible rating, and stereo pairing capability for room-filling sound."
+      }
+    ];
+
+    // Shopping Cart State
+    let cart = [];
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderProductGrid(products);
+      
+      // Dispatch Page View Event
+      trackNerjaEvent('page_view', {
+        title: document.title,
+        url: window.location.href,
+        referrer: document.referrer
+      });
+    });
+
+    // Render Product Grid
+    function renderProductGrid(items) {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = items.map(p => `
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-all p-5 flex flex-col group hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-800 mb-4 cursor-pointer" onclick="openQuickView(${p.id})">
+            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <button onclick="event.stopPropagation(); openQuickView(${p.id});" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-slate-900/80 backdrop-blur-sm text-xs font-semibold text-white border border-slate-700 hover:bg-indigo-600 transition-colors flex items-center gap-1">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Quick View</span>
+            </button>
+          </div>
+          
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-mono">
+            <span class="capitalize text-indigo-400">${p.category}</span>
+            <span class="flex items-center gap-1 text-amber-400">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              ${p.rating} (${p.reviewsCount})
+            </span>
+          </div>
+
+          <h3 class="font-bold text-white text-base mb-2 group-hover:text-indigo-300 transition-colors cursor-pointer" onclick="openQuickView(${p.id})">${p.title}</h3>
+          <p class="text-xs text-slate-400 line-clamp-2 mb-4 flex-1">${p.description}</p>
+          
+          <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 mt-auto">
+            <div>
+              <span class="text-xl font-black text-white">$${p.price.toFixed(2)}</span>
+              <span class="text-xs text-slate-500 line-through ml-1.5">$${p.originalPrice.toFixed(2)}</span>
+            </div>
+            
+            <button onclick="addToCart(${p.id})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-md shadow-indigo-600/25">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add to Cart</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // Category Filtering
+    function filterCategory(cat) {
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white');
+        btn.classList.add('text-slate-400');
+      });
+      const activeBtn = document.getElementById(`filter-${cat}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('bg-indigo-600', 'text-white');
+      }
+
+      if (cat === 'all') {
+        renderProductGrid(products);
+      } else {
+        renderProductGrid(products.filter(p => p.category === cat));
+      }
+    }
+
+    // Open Quick View Modal & Track view_item
+    function openQuickView(productId) {
+      const p = products.find(i => i.id === productId);
+      if (!p) return;
+
+      const container = document.getElementById('quickViewContent');
+      container.innerHTML = `
+        <div class="rounded-2xl overflow-hidden aspect-square bg-slate-800 border border-slate-700">
+          <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover">
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-indigo-400 font-bold uppercase">${p.category}</span>
+            <span class="text-xs text-amber-400 flex items-center gap-1">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i> ${p.rating} (${p.reviewsCount} reviews)
+            </span>
+          </div>
+          <h2 class="text-2xl font-black text-white">${p.title}</h2>
+          <p class="text-xs text-slate-300 leading-relaxed">${p.description}</p>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-black text-white">$${p.price.toFixed(2)}</span>
+            <span class="text-sm text-slate-500 line-through">$${p.originalPrice.toFixed(2)}</span>
+          </div>
+          <div class="pt-2 flex gap-3">
+            <button onclick="addToCart(${p.id}); closeQuickView();" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/30 transition-all text-sm">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              <span>Add to Cart</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('quickViewModal').classList.remove('hidden');
+      document.getElementById('quickViewModal').classList.add('flex');
+      lucide.createIcons();
+
+      // Track view_item event
+      trackNerjaEvent('view_item', {
+        item_id: p.id,
+        item_name: p.title,
+        category: p.category,
+        price: p.price,
+        currency: 'USD'
+      });
+    }
+
+    function closeQuickView() {
+      document.getElementById('quickViewModal').classList.add('hidden');
+      document.getElementById('quickViewModal').classList.remove('flex');
+    }
+
+    // Add To Cart & Track add_to_cart
+    function addToCart(productId) {
+      const p = products.find(i => i.id === productId);
+      if (!p) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...p, quantity: 1 });
+      }
+
+      updateCartUI();
+
+      // Track add_to_cart event
+      trackNerjaEvent('add_to_cart', {
+        item_id: p.id,
+        item_name: p.title,
+        price: p.price,
+        currency: 'USD',
+        cart_total: calculateCartTotal()
+      });
+
+      // Quick visual toast
+      openCartDrawer();
+    }
+
+    // Cart Management
+    function updateCartQuantity(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+        trackNerjaEvent('remove_from_cart', { item_id: productId, item_name: item.title });
+      } else if (delta > 0) {
+        trackNerjaEvent('increase_quantity', { item_id: productId, item_name: item.title, new_quantity: item.quantity });
+      } else {
+        trackNerjaEvent('decrease_quantity', { item_id: productId, item_name: item.title, new_quantity: item.quantity });
+      }
+
+      updateCartUI();
+    }
+
+    function calculateCartTotal() {
+      return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const totalAmount = calculateCartTotal();
+
+      // Badges
+      document.getElementById('cartCountBadge').innerText = totalCount;
+      document.getElementById('cartDrawerCount').innerText = `${totalCount} item${totalCount === 1 ? '' : 's'}`;
+      
+      // Totals
+      document.getElementById('cartSubtotal').innerText = `$${totalAmount.toFixed(2)}`;
+      document.getElementById('cartTotal').innerText = `$${totalAmount.toFixed(2)}`;
+      
+      // Checkout button state
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      checkoutBtn.disabled = cart.length === 0;
+
+      // Render Item List
+      const container = document.getElementById('cartItemList');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-slate-500 space-y-3">
+            <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto text-slate-600"></i>
+            <p class="text-sm font-medium">Your shopping bag is empty</p>
+            <button onclick="closeCartDrawer()" class="px-4 py-2 rounded-xl bg-slate-800 text-indigo-400 hover:text-white text-xs font-semibold">
+              Browse Products
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60 flex items-center gap-3">
+            <img src="${item.image}" alt="${item.title}" class="w-14 h-14 rounded-xl object-cover bg-slate-800">
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-bold text-white truncate">${item.title}</h4>
+              <p class="text-xs font-mono text-indigo-400 font-semibold">$${item.price.toFixed(2)}</p>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-lg p-1 text-xs">
+              <button onclick="updateCartQuantity(${item.id}, -1)" class="w-6 h-6 flex items-center justify-center text-slate-400 hover:text-white">
+                <i data-lucide="minus" class="w-3 h-3"></i>
+              </button>
+              <span class="w-4 text-center font-bold font-mono text-white">${item.quantity}</span>
+              <button onclick="updateCartQuantity(${item.id}, 1)" class="w-6 h-6 flex items-center justify-center text-slate-400 hover:text-white">
+                <i data-lucide="plus" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartDrawer').classList.remove('hidden');
+      trackNerjaEvent('cart_page_view', {
+        item_count: cart.reduce((sum, item) => sum + item.quantity, 0),
+        cart_total: calculateCartTotal()
+      });
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+    }
+
+    // Checkout Flow & Track begin_checkout
+    function openCheckoutModal() {
+      closeCartDrawer();
+      const totalAmount = calculateCartTotal();
+      const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      document.getElementById('modalItemsCount').innerText = totalCount;
+      document.getElementById('modalSubtotal').innerText = `$${totalAmount.toFixed(2)}`;
+      document.getElementById('modalTotal').innerText = `$${totalAmount.toFixed(2)}`;
+
+      document.getElementById('checkoutModal').classList.remove('hidden');
+      document.getElementById('checkoutModal').classList.add('flex');
+      lucide.createIcons();
+
+      // Track begin_checkout event
+      trackNerjaEvent('begin_checkout', {
+        item_count: totalCount,
+        value: totalAmount,
+        currency: 'USD',
+        items: cart.map(i => ({ item_id: i.id, name: i.title, price: i.price, quantity: i.quantity }))
+      });
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+      document.getElementById('checkoutModal').classList.remove('flex');
+    }
+
+    // Order Placement & Track purchase
+    async function handlePlaceOrder(event) {
+      event.preventDefault();
+      
+      const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+      const totalAmount = calculateCartTotal();
+      const custName = document.getElementById('custName').value;
+      const custEmail = document.getElementById('custEmail').value;
+      const custPhone = document.getElementById('custPhone').value;
+      const custAddress = document.getElementById('custAddress').value;
+      const custCity = document.getElementById('custCity').value;
+      const custCountry = document.getElementById('custCountry').value;
+
+      // Track lead fields captured
+      trackNerjaEvent('email_captured', { email: custEmail });
+      trackNerjaEvent('first_name_captured', { name: custName });
+      trackNerjaEvent('phone_captured', { phone: custPhone });
+
+      // Track purchase event
+      await trackNerjaEvent('purchase', {
+        transaction_id: orderId,
+        value: totalAmount,
+        currency: 'USD',
+        customer_name: custName,
+        customer_email: custEmail,
+        customer_phone: custPhone,
+        shipping_address: custAddress,
+        city: custCity,
+        country: custCountry,
+        items: cart.map(i => ({
+          item_id: i.id,
+          name: i.title,
+          price: i.price,
+          quantity: i.quantity,
+          category: i.category
+        }))
+      });
+
+      // Update Success Modal details
+      document.getElementById('successOrderId').innerText = orderId;
+      document.getElementById('successCustomer').innerText = custName;
+      document.getElementById('successAmount').innerText = `$${totalAmount.toFixed(2)}`;
+
+      // Reset cart
+      cart = [];
+      updateCartUI();
+
+      closeCheckoutModal();
+      document.getElementById('orderSuccessModal').classList.remove('hidden');
+      document.getElementById('orderSuccessModal').classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('orderSuccessModal').classList.add('hidden');
+      document.getElementById('orderSuccessModal').classList.remove('flex');
+    }
+
+    // ==========================================
+    // TELEMETRY MONITOR DRAWER
+    // ==========================================
+    let isTelemetryOpen = false;
+
+    function toggleTelemetryDrawer() {
+      const drawer = document.getElementById('telemetryDrawer');
+      if (isTelemetryOpen) {
+        drawer.classList.add('translate-x-full');
+        isTelemetryOpen = false;
+      } else {
+        drawer.classList.remove('translate-x-full');
+        isTelemetryOpen = true;
+      }
+    }
+
+    function updateTelemetryUI() {
+      const count = telemetryEvents.length;
+      document.getElementById('eventsCountBadge').innerText = count;
+      document.getElementById('telemetryEventCount').innerText = count;
+
+      const container = document.getElementById('telemetryLogs');
+      container.innerHTML = telemetryEvents.map(e => `
+        <div class="p-3 rounded-xl bg-slate-900 border ${e.status === 'success' ? 'border-emerald-500/40' : e.status === 'sending' ? 'border-amber-500/40' : 'border-rose-500/40'} space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full ${e.status === 'success' ? 'bg-emerald-400' : e.status === 'sending' ? 'bg-amber-400 animate-pulse' : 'bg-rose-400'}"></span>
+              ${e.event}
+            </span>
+            <span class="text-[10px] text-slate-400">${e.time}</span>
+          </div>
+
+          <div class="flex items-center justify-between text-[10px] text-slate-400">
+            <span>Status: <strong class="${e.status === 'success' ? 'text-emerald-400' : 'text-amber-400'}">${e.httpStatus ? 'HTTP ' + e.httpStatus : e.status}</strong></span>
+            <span>Latency: <strong class="text-indigo-300">${e.duration ? e.duration + 'ms' : '...'}</strong></span>
+          </div>
+
+          <details class="text-[10px] text-slate-400 cursor-pointer pt-1">
+            <summary class="hover:text-indigo-400">View Payload &bull; ${e.id.substring(0, 8)}...</summary>
+            <pre class="mt-1 p-2 rounded bg-slate-950 overflow-x-auto text-slate-300">${JSON.stringify(e.payload, null, 2)}</pre>
+          </details>
+        </div>
+      `).join('');
+    }
+
+    function clearTelemetryLogs() {
+      telemetryEvents.length = 0;
+      updateTelemetryUI();
+    }
+  </script>
+</body>
+</html>
