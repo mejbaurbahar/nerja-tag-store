@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AuraStore — Premium Tech & Lifestyle Gear</title>
+  <title>Marketing Demo Store — Powered by Nerja AI</title>
   <meta name="description" content="Discover premium audio, wearables, and minimalist daily essentials with instant checkout. Powered by Nerja AI behavioral intelligence.">
   
   <!-- Tailwind CSS CDN -->
@@ -30,8 +30,9 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- NerjaTag Official Script -->
-  <script async src="https://f5976ye542.execute-api.ap-south-1.amazonaws.com/t.js?key=nak_pk_live_OOrD&api=https://9pl1zg5yte.execute-api.ap-south-1.amazonaws.com"></script>
+  <!-- NerjaTag Official Script for Marketing Demo Store -->
+  <!-- Auto-detects page_view, view_item, add_to_cart, checkout, and purchase from DOM heuristics -->
+  <script async src="https://f5976ye542.execute-api.ap-south-1.amazonaws.com/t.js?key=nak_pk_live_Gnjo&api=https://9pl1zg5yte.execute-api.ap-south-1.amazonaws.com"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
@@ -42,10 +43,15 @@
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
   <!-- Top Announcement Bar -->
-  <div class="bg-gradient-to-r from-indigo-900 via-indigo-700 to-purple-800 text-xs py-2 px-4 text-center font-medium flex items-center justify-center gap-2 border-b border-indigo-500/20">
-    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">LIVE DEMO</span>
-    <span>AuraStore E-Commerce Showcase &bull; NerjaTag Neural Analytics Active</span>
-    <span class="text-indigo-300 hidden sm:inline">&bull; Free Global Shipping on orders over $150</span>
+  <div class="bg-gradient-to-r from-indigo-900 via-indigo-700 to-purple-800 text-xs py-2 px-4 text-center font-medium flex items-center justify-between border-b border-indigo-500/20">
+    <div class="flex items-center gap-2 mx-auto">
+      <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">LIVE DEMO</span>
+      <span>Marketing Demo Store &bull; NerjaTag Neural Analytics Active</span>
+    </div>
+    <a href="universal.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] transition shadow-md">
+      <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+      <span>Test 11 Multi-Industry Verticals →</span>
+    </a>
   </div>
 
   <!-- Main Navigation Header -->
@@ -57,7 +63,7 @@
           <i data-lucide="zap" class="w-5 h-5 text-white"></i>
         </div>
         <div>
-          <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">AuraStore</span>
+          <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">Marketing Demo Store</span>
           <span class="text-[10px] block text-indigo-400 font-mono tracking-wider -mt-1">NERJATAG ENABLED</span>
         </div>
       </a>
@@ -192,6 +198,8 @@
       <!-- Category Filter Tabs -->
       <div class="flex items-center gap-2 p-1 bg-slate-800/80 rounded-xl border border-slate-700/80 text-xs font-medium overflow-x-auto">
         <button onclick="filterCategory('all')" id="filter-all" class="category-btn active px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white transition-all">All Items</button>
+        <button onclick="filterCategory('software')" id="filter-software" class="category-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">Software</button>
+        <button onclick="filterCategory('analytics')" id="filter-analytics" class="category-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">Analytics</button>
         <button onclick="filterCategory('audio')" id="filter-audio" class="category-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">Audio</button>
         <button onclick="filterCategory('wearables')" id="filter-wearables" class="category-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">Wearables</button>
         <button onclick="filterCategory('workspace')" id="filter-workspace" class="category-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">Workspace</button>
@@ -251,7 +259,7 @@
         <div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white">
           <i data-lucide="zap" class="w-4 h-4"></i>
         </div>
-        <span class="text-base font-bold text-white">AuraStore &bull; NerjaTag Testing Store</span>
+        <span class="text-base font-bold text-white">Marketing Demo Store &bull; NerjaTag Active</span>
       </div>
       <p class="text-xs text-slate-500 text-center">
         Built for automated E2E behavioral verification. Hosted on GitHub Pages &bull; Maintained by <span class="text-slate-400">mejbaurbahar</span>.
@@ -507,13 +515,14 @@
     // ==========================================
     const NERJA_CONFIG = {
       apiEndpoint: 'https://9pl1zg5yte.execute-api.ap-south-1.amazonaws.com/v1/events/batch',
-      authBearer: 'nak_sk_live_YERSxxOE2oHf7hsD1qyhDvvbngv7Or2W',
-      publicKey: 'nak_pk_live_OOrDtJhpGrAr85y1CiGCtgPL7hyoTm08',
+      authBearer: 'nak_pk_live_Gnjo',
+      publicKey: 'nak_pk_live_Gnjo',
       anonymousId: 'anon_' + (localStorage.getItem('nerja_anon_id') || (() => {
         const id = 'usr_' + Math.random().toString(36).substring(2, 10);
         localStorage.setItem('nerja_anon_id', id);
         return id;
-      })())
+      })()),
+      sessionId: 'sess_' + Math.random().toString(36).substring(2, 10)
     };
 
     // Store Telemetry Log History
@@ -533,13 +542,20 @@
       const timestamp = Date.now();
 
       const eventPayload = {
+        eventId: eventId,
         id: eventId,
         event: eventName,
+        name: eventName,
+        anonymousId: NERJA_CONFIG.anonymousId,
         anonymous_id: NERJA_CONFIG.anonymousId,
+        sessionId: NERJA_CONFIG.sessionId,
+        session_id: NERJA_CONFIG.sessionId,
         timestamp: timestamp,
+        url: 'https://www.sqatesting.com' + (window.location.pathname || '/'),
+        title: document.title || 'Marketing Demo Store',
         properties: {
           ...properties,
-          url: window.location.href,
+          url: 'https://www.sqatesting.com' + (window.location.pathname || '/'),
           path: window.location.pathname,
           referrer: document.referrer || '',
           user_agent: navigator.userAgent
@@ -600,6 +616,28 @@
     // PRODUCT CATALOG DATA
     // ==========================================
     const products = [
+      {
+        id: "demo-prod-101",
+        title: "AI Marketing Growth Suite",
+        category: "software",
+        price: 99.00,
+        originalPrice: 149.00,
+        rating: 5.0,
+        reviewsCount: 320,
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+        description: "Automated behavioural revenue recovery and customer retention engine for high-performing marketing teams."
+      },
+      {
+        id: "demo-prod-102",
+        title: "Realtime Intent Intelligence Tag",
+        category: "analytics",
+        price: 49.00,
+        originalPrice: 79.00,
+        rating: 4.9,
+        reviewsCount: 184,
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+        description: "High-precision neural event tracker and DOM classifier for ecommerce customer journey optimization."
+      },
       {
         id: 1,
         title: "Aura Pro Wireless ANC Headphones",
