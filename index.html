@@ -32,7 +32,7 @@
 
   <!-- NerjaTag Official Script for Marketing Demo Store -->
   <!-- Auto-detects page_view, view_item, add_to_cart, checkout, and purchase from DOM heuristics -->
-  <script async src="https://f5976ye542.execute-api.ap-south-1.amazonaws.com/t.js?key=nak_pk_live_Gnjo&api=https://9pl1zg5yte.execute-api.ap-south-1.amazonaws.com"></script>
+  <script async src="https://f5976ye542.execute-api.ap-south-1.amazonaws.com/t.js?key=nak_pk_live_NXN6&api=https://9pl1zg5yte.execute-api.ap-south-1.amazonaws.com"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
@@ -515,8 +515,8 @@
     // ==========================================
     const NERJA_CONFIG = {
       apiEndpoint: 'https://9pl1zg5yte.execute-api.ap-south-1.amazonaws.com/v1/events/batch',
-      authBearer: 'nak_pk_live_Gnjo',
-      publicKey: 'nak_pk_live_Gnjo',
+      authBearer: 'nak_pk_live_NXN6',
+      publicKey: 'nak_pk_live_NXN6',
       anonymousId: 'anon_' + (localStorage.getItem('nerja_anon_id') || (() => {
         const id = 'usr_' + Math.random().toString(36).substring(2, 10);
         localStorage.setItem('nerja_anon_id', id);
@@ -551,11 +551,11 @@
         sessionId: NERJA_CONFIG.sessionId,
         session_id: NERJA_CONFIG.sessionId,
         timestamp: timestamp,
-        url: 'https://www.sqatesting.com' + (window.location.pathname || '/'),
-        title: document.title || 'Marketing Demo Store',
+        url: window.location.href,
+        title: document.title || 'SQA Demo Store',
         properties: {
           ...properties,
-          url: 'https://www.sqatesting.com' + (window.location.pathname || '/'),
+          url: window.location.href,
           path: window.location.pathname,
           referrer: document.referrer || '',
           user_agent: navigator.userAgent
