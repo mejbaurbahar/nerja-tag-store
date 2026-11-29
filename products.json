@@ -1,0 +1,196 @@
+{
+  "products": [
+    {
+      "id": 101,
+      "title": "AI Marketing Growth Suite",
+      "body_html": "<p>Automated behavioural revenue recovery and customer retention engine for high-performing marketing teams.</p>",
+      "vendor": "SQA Demo Store",
+      "product_type": "Software",
+      "handle": "ai-marketing-growth-suite",
+      "tags": ["software", "ai", "growth"],
+      "variants": [
+        {
+          "id": 1001,
+          "title": "Default Title",
+          "price": "99.00",
+          "compare_at_price": "149.00",
+          "sku": "demo-prod-101",
+          "available": true
+        }
+      ],
+      "images": [
+        {
+          "src": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "title": "Realtime Intent Intelligence Tag",
+      "body_html": "<p>High-precision neural event tracker and DOM classifier for ecommerce customer journey optimization.</p>",
+      "vendor": "SQA Demo Store",
+      "product_type": "Analytics",
+      "handle": "realtime-intent-intelligence-tag",
+      "tags": ["analytics", "intent", "tag"],
+      "variants": [
+        {
+          "id": 1002,
+          "title": "Default Title",
+          "price": "49.00",
+          "compare_at_price": "79.00",
+          "sku": "demo-prod-102",
+          "available": true
+        }
+      ],
+      "images": [
+        {
+          "src": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "title": "Aura Pro Wireless ANC Headphones",
+      "body_html": "<p>Studio-grade wireless headphones featuring 45mm custom beryllium dynamic drivers, ultra-low latency wireless, and 40-hour battery life with rapid USB-C charging.</p>",
+      "vendor": "SQA Demo Store",
+      "product_type": "Audio",
+      "handle": "aura-pro-wireless-anc-headphones",
+      "tags": ["audio", "headphones", "wireless"],
+      "variants": [
+        {
+          "id": 1003,
+          "title": "Default Title",
+          "price": "249.00",
+          "compare_at_price": "299.00",
+          "sku": "1",
+          "available": true
+        }
+      ],
+      "images": [
+        {
+          "src": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Hyperion Smart Titanium Watch",
+      "body_html": "<p>Aerospace-grade titanium chassis with sapphire glass, dual-frequency GPS, heart-rate variability sensor, and 14-day continuous battery.</p>",
+      "vendor": "SQA Demo Store",
+      "product_type": "Wearables",
+      "handle": "hyperion-smart-titanium-watch",
+      "tags": ["wearables", "smart watch", "titanium"],
+      "variants": [
+        {
+          "id": 1004,
+          "title": "Default Title",
+          "price": "199.00",
+          "compare_at_price": "249.00",
+          "sku": "2",
+          "available": true
+        }
+      ],
+      "images": [
+        {
+          "src": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "UltraPulse Mechanical Keyboard",
+      "body_html": "<p>Hot-swappable tactile switches with gasket-mount acoustic dampening, custom CNC aluminum frame, and RGB per-key backlighting.</p>",
+      "vendor": "SQA Demo Store",
+      "product_type": "Workspace",
+      "handle": "ultrapulse-mechanical-keyboard",
+      "tags": ["workspace", "keyboard", "mechanical"],
+      "variants": [
+        {
+          "id": 1005,
+          "title": "Default Title",
+          "price": "149.00",
+          "compare_at_price": "179.00",
+          "sku": "3",
+          "available": true
+        }
+      ],
+      "images": [
+        {
+          "src": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Lumix Pro 4K Action Camera",
+      "body_html": "<p>4K 120fps video recording with 6-axis gyro stabilization, dual touchscreens, and waterproof unibody construction up to 15 meters.</p>",
+      "vendor": "SQA Demo Store",
+      "product_type": "Workspace",
+      "handle": "lumix-pro-4k-action-camera",
+      "tags": ["camera", "4k", "action"],
+      "variants": [
+        {
+          "id": 1006,
+          "title": "Default Title",
+          "price": "329.00",
+          "compare_at_price": "389.00",
+          "sku": "4",
+          "available": true
+        }
+      ],
+      "images": [
+        {
+          "src": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Zenith Minimalist Everyday Pack",
+      "body_html": "<p>Weatherproof recycled Cordura fabric, dedicated padded 16-inch laptop compartment, magnetic quick-access fidlock buckles.</p>",
+      "vendor": "SQA Demo Store",
+      "product_type": "Workspace",
+      "handle": "zenith-minimalist-everyday-pack",
+      "tags": ["workspace", "backpack", "travel"],
+      "variants": [
+        {
+          "id": 1007,
+          "title": "Default Title",
+          "price": "89.00",
+          "compare_at_price": "119.00",
+          "sku": "5",
+          "available": true
+        }
+      ],
+      "images": [
+        {
+          "src": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "EchoPod Waterproof Hi-Fi Speaker",
+      "body_html": "<p>360-degree immersive acoustic architecture, IPX7 submersible rating, and stereo pairing capability for room-filling sound.</p>",
+      "vendor": "SQA Demo Store",
+      "product_type": "Audio",
+      "handle": "echopod-waterproof-hi-fi-speaker",
+      "tags": ["audio", "speaker", "bluetooth"],
+      "variants": [
+        {
+          "id": 1008,
+          "title": "Default Title",
+          "price": "79.00",
+          "compare_at_price": "99.00",
+          "sku": "6",
+          "available": true
+        }
+      ],
+      "images": [
+        {
+          "src": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    }
+  ]
+}
